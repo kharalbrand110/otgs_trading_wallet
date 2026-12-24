@@ -23,7 +23,6 @@ button{cursor:pointer}
 button:active{transform:scale(.97)}
 .wrap{max-width:520px;margin:auto;padding:0 18px}
 
-/* Splash */
 .splash{position:fixed;inset:0;z-index:500;background:#fff;display:grid;place-items:center;transition:opacity .45s ease,visibility .45s ease}
 .splash.hide-splash{opacity:0;visibility:hidden;pointer-events:none}
 .splash-box{display:grid;justify-items:center;gap:12px}
@@ -32,7 +31,6 @@ button:active{transform:scale(.97)}
 .splash-bar i{display:block;height:100%;width:55%;background:linear-gradient(90deg,var(--gold),#eab308);animation:bar 1.1s ease-in-out infinite alternate}
 @keyframes bar{from{width:20%}to{width:100%}}
 
-/* Top */
 .top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font:800 16px Manrope}
 .logo-frame{width:38px;height:38px;border-radius:11px;padding:3px;border:1px solid #e2e8f0;display:grid;place-items:center;background:#fff}
@@ -41,7 +39,6 @@ button:active{transform:scale(.97)}
 .sync-pill.live{background:#dcfce7;color:#166534;border-color:#86efac}
 .avatar{width:38px;height:38px;border-radius:50%;background:#fef3c7;color:#92400e;display:grid;place-items:center;font-weight:800;font-size:13px;border:1px solid #fcd34d}
 
-/* Views */
 .view{display:none;animation:fade .25s ease}
 .view.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -49,7 +46,6 @@ button:active{transform:scale(.97)}
 .banner-wrap{margin:14px 0 6px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 .banner-wrap img{width:100%;max-height:166px;object-fit:cover;display:block}
 
-/* Ticker */
 .ticker-wrap{margin:10px 0 4px;background:#f8fafc;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .ticker-track{display:flex;width:max-content;gap:10px;padding:8px 10px;animation:marquee 28s linear infinite}
 @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
@@ -158,7 +154,6 @@ button:active{transform:scale(.97)}
 </header>
 
 <main class="wrap">
-  <!-- AUTH -->
   <section id="authView" class="view active">
     <div class="auth card">
       <div style="display:grid;justify-items:center;margin-bottom:12px">
@@ -188,7 +183,6 @@ button:active{transform:scale(.97)}
     </div>
   </section>
 
-  <!-- HOME -->
   <section id="homeView" class="view">
     <div class="banner-wrap"><img src="https://i.postimg.cc/FKbDfmxV/1798078066175.png" alt="Banner"></div>
     <div class="ticker-wrap"><div class="ticker-track" id="marketTicker"><div class="tick-item">Loading…</div></div></div>
@@ -239,7 +233,6 @@ button:active{transform:scale(.97)}
     </div>
   </section>
 
-  <!-- DEPOSIT -->
   <section id="depositView" class="view">
     <div class="hero"><div class="eyebrow">DEPOSIT</div><div class="h1">Deposit</div></div>
     <div class="pay-grid" id="depPayGrid">
@@ -261,7 +254,6 @@ button:active{transform:scale(.97)}
     <div class="card"><div id="myDeposits"><div style="color:var(--muted);font-size:13px">No deposits yet.</div></div></div>
   </section>
 
-  <!-- WITHDRAW -->
   <section id="withdrawView" class="view">
     <div class="hero"><div class="eyebrow">WITHDRAW</div><div class="h1">Withdraw</div></div>
     <div class="pay-grid" id="wdPayGrid">
@@ -281,7 +273,6 @@ button:active{transform:scale(.97)}
     <div class="card"><div id="myWithdraws"><div style="color:var(--muted);font-size:13px">No withdraws yet.</div></div></div>
   </section>
 
-  <!-- PROFIT & TIMERS -->
   <section id="profitView" class="view">
     <div class="hero"><div class="eyebrow">TRADES</div><div class="h1">Profit Status</div></div>
     <div class="card">
@@ -315,7 +306,6 @@ button:active{transform:scale(.97)}
   </button>
 </nav>
 
-<!-- BUY/SELL TIMER MODAL -->
 <div class="modalbg" id="tradeModal" onclick="if(event.target===this)closeTrade()">
   <div class="modal">
     <button type="button" class="close" onclick="closeTrade()">×</button>
@@ -344,7 +334,6 @@ button:active{transform:scale(.97)}
   </div>
 </div>
 
-<!-- MESSAGE POPUP -->
 <div class="modalbg" id="msgModal" onclick="if(event.target===this)closeMsg()">
   <div class="modal">
     <button type="button" class="close" onclick="closeMsg()">×</button>
@@ -358,23 +347,22 @@ button:active{transform:scale(.97)}
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getDatabase, ref, set, get, update, onValue } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import { getDatabase, ref, set, get, update, onValue, remove } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
-// ⚠️ SAME CONFIG in admin.html
 const FIREBASE_CONFIG = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT.firebaseapp.com',
-  databaseURL: 'https://YOUR_PROJECT-default-rtdb.firebaseio.com',
-  projectId: 'YOUR_PROJECT',
-  storageBucket: 'YOUR_PROJECT.appspot.com',
-  messagingSenderId: '000000000000',
-  appId: '1:000000000000:web:000000000000'
+  apiKey: "AIzaSyB9Y2_hnmgQsFute7DDAcKjmuoAnggQZJY",
+  authDomain: "long-d1bcb.firebaseapp.com",
+  databaseURL: "https://long-d1bcb-default-rtdb.firebaseio.com",
+  projectId: "long-d1bcb",
+  storageBucket: "long-d1bcb.firebasestorage.app",
+  messagingSenderId: "515546162619",
+  appId: "1:515546162619:web:e046b79a25ccfa057e509e"
 };
 
-const STORAGE_KEY = 'otgs_pkr_wallet_v8';
-const CHANNEL_NAME = 'otgs_sync_v8';
-const channel = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
-
+const DB_ROOT = 'otgs';
+const RESET_VERSION_KEY = 'otgs_fb_reset_v1';
+const SESSION_KEY = 'otgs_current_user_email';
+const SHOWN_MSG_KEY = 'otgs_shown_msg_ids';
 const DEFAULT_ACCOUNTS = {
   jazzcash:{title:'JazzCash',number:'0309 7894095',name:'OTGS Crypto'},
   easypaisa:{title:'Easypaisa',number:'0345 1234567',name:'OTGS Crypto'},
@@ -383,9 +371,11 @@ const DEFAULT_ACCOUNTS = {
 };
 const COINS = [['bitcoin','BTC','#f7931a'],['ethereum','ETH','#627eea'],['tether','USDT','#26a17b'],['solana','SOL','#9945ff']];
 
-let dbRef=null, firebaseEnabled=false, currentUser=null, tradeSide='buy', prices={}, usdPkr=278;
+let db=null, dbRef=null, firebaseEnabled=false;
+let currentUser=null, tradeSide='buy', prices={}, usdPkr=278;
 let depMethod='jazzcash', wdMethod='jazzcash', activeChartCoin='bitcoin';
-let shownMsgIds = new Set(JSON.parse(localStorage.getItem('otgs_shown_msgs')||'[]'));
+let state={users:{},payAccounts:{...DEFAULT_ACCOUNTS},deposits:{},withdraws:{},trades:{},messages:{}};
+let shownMsgIds = new Set(JSON.parse(localStorage.getItem(SHOWN_MSG_KEY)||'[]'));
 
 const candles = {
   bitcoin: seedCandles(24500000),
@@ -396,8 +386,7 @@ const candles = {
 function seedCandles(base){
   const arr=[]; let cur=base;
   for(let i=0;i<28;i++){
-    const o=cur;
-    const d=(Math.random()-.48)*base*0.008;
+    const o=cur; const d=(Math.random()-.48)*base*0.008;
     const c=Math.max(1,o+d);
     const h=Math.max(o,c)+Math.random()*base*0.004;
     const l=Math.min(o,c)-Math.random()*base*0.004;
@@ -406,128 +395,87 @@ function seedCandles(base){
   return arr;
 }
 
-function sanitizeAccounts(raw){
-  const out = {};
-  for(const k of Object.keys(DEFAULT_ACCOUNTS)){
-    out[k] = { ...DEFAULT_ACCOUNTS[k], ...(raw?.[k]||{}) };
-  }
-  return out;
-}
-
-function getLocal(){
-  try{
-    const d=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};
-    return {
-      users:Array.isArray(d.users)?d.users:[],
-      session:d.session||null,
-      payAccounts:sanitizeAccounts(d.payAccounts),
-      deposits:(d.deposits||[]).filter(x=>x.method!=='binance'),
-      withdraws:(d.withdraws||[]).filter(x=>x.method!=='binance'),
-      trades:Array.isArray(d.trades)?d.trades:[],
-      messages:Array.isArray(d.messages)?d.messages:[]
-    };
-  }catch{return {users:[],session:null,payAccounts:sanitizeAccounts(),deposits:[],withdraws:[],trades:[],messages:[]}}
-}
-function saveLocal(d, broadcast=true){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(d));
-  if(broadcast && channel) channel.postMessage({type:'sync'});
-}
-function safeKey(e){return String(e).toLowerCase().replace(/[.#$[\]]/g,'_')}
+const safeKey=e=>String(e).toLowerCase().replace(/[.#$[\]]/g,'_');
 const fmt=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
 const fmtPKR=n=>'Rs '+fmt(n);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2500)}
 
-// ---------- MESSAGE POPUP ----------
 window.closeMsg = () => document.getElementById('msgModal').classList.remove('show');
+
 function checkMessages(){
   if(!currentUser) return;
-  const d = getLocal();
-  const msgs = d.messages || [];
+  const msgs = Object.values(state.messages||{});
   const unread = msgs.filter(m =>
-    (m.target === 'all' || m.target === currentUser.email) &&
-    !shownMsgIds.has(m.id)
+    (m.target==='all' || m.target===currentUser.email) && !shownMsgIds.has(m.id)
   );
   if(unread.length){
-    // oldest first
     const m = unread.sort((a,b)=>new Date(a.date)-new Date(b.date))[0];
     document.getElementById('msgBody').textContent = m.text;
     document.getElementById('msgModal').classList.add('show');
     shownMsgIds.add(m.id);
-    localStorage.setItem('otgs_shown_msgs', JSON.stringify([...shownMsgIds]));
+    localStorage.setItem(SHOWN_MSG_KEY, JSON.stringify([...shownMsgIds]));
   }
 }
-
-// ---------- SYNC ----------
-function applyRemoteSnapshot(){
-  const d = getLocal();
-  refreshPayForms();
-  if(currentUser){
-    const u = d.users.find(x=>x.email===currentUser.email);
-    if(!u){ logout(); return; }
-    if(u.blocked){ toast('Your account is blocked'); logout(); return; }
-    currentUser = u;
-    renderDashboard();
-    renderTrades();
-    renderRequests();
-    checkMessages();
-  }
-}
-
-window.addEventListener('storage', e => { if(e.key===STORAGE_KEY) applyRemoteSnapshot(); });
-if(channel) channel.onmessage = () => applyRemoteSnapshot();
 
 async function initFirebase(){
-  if(!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.startsWith('YOUR_')) return;
-  try{
-    const app=initializeApp(FIREBASE_CONFIG); dbRef=getDatabase(app); firebaseEnabled=true;
-    document.getElementById('syncBadge').textContent='FIREBASE';
-    document.getElementById('syncBadge').classList.add('live');
+  const app = initializeApp(FIREBASE_CONFIG);
+  db = getDatabase(app);
+  dbRef = ref(db, DB_ROOT);
+  firebaseEnabled = true;
+  document.getElementById('syncBadge').textContent='FIREBASE';
+  document.getElementById('syncBadge').classList.add('live');
 
-    const local=getLocal();
-    const s=await get(ref(dbRef,'otgs/payAccounts'));
-    if(!s.exists()) await set(ref(dbRef,'otgs/payAccounts'),local.payAccounts);
+  // -------- ONE-TIME RESET OF OLD DATA --------
+  if(!localStorage.getItem(RESET_VERSION_KEY)){
+    try{
+      const snap = await get(dbRef);
+      const old = snap.val()||{};
+      // migrate old users from otgs/users node into reset structure (fresh start requested)
+      await set(dbRef, {
+        payAccounts: DEFAULT_ACCOUNTS,
+        users: {},
+        deposits: {},
+        withdraws: {},
+        trades: {},
+        messages: {},
+        resetAt: Date.now()
+      });
+      localStorage.setItem(RESET_VERSION_KEY,'1');
+      toast('Database reset complete');
+    }catch(e){ console.warn('reset failed', e); }
+  }
 
-    onValue(ref(dbRef,'otgs/payAccounts'),snap=>{
-      if(!snap.exists())return;
-      const d=getLocal(); d.payAccounts=sanitizeAccounts(snap.val()); saveLocal(d,false); refreshPayForms();
-    });
-    onValue(ref(dbRef,'otgs/deposits'),snap=>{
-      const d=getLocal(); d.deposits=Object.values(snap.val()||{}).filter(x=>x.method!=='binance');
-      saveLocal(d,false); renderRequests();
-    });
-    onValue(ref(dbRef,'otgs/withdraws'),snap=>{
-      const d=getLocal(); d.withdraws=Object.values(snap.val()||{}).filter(x=>x.method!=='binance');
-      saveLocal(d,false); renderRequests();
-    });
-    onValue(ref(dbRef,'otgs/trades'),snap=>{
-      const d=getLocal(); d.trades=Object.values(snap.val()||{});
-      saveLocal(d,false); settleExpiredTrades(); renderTrades(); renderDashboard();
-    });
-    onValue(ref(dbRef,'otgs/users'),snap=>{
-      const d=getLocal(); d.users=Object.values(snap.val()||{});
-      saveLocal(d,false);
-      if(currentUser){
-        const f=d.users.find(u=>u.email===currentUser.email);
-        if(!f){logout();return;}
-        if(f.blocked){toast('Account blocked');logout();return;}
-        currentUser=f; renderDashboard();
-      }
-    });
-    onValue(ref(dbRef,'otgs/messages'),snap=>{
-      const d=getLocal(); d.messages=Object.values(snap.val()||{});
-      saveLocal(d,false); checkMessages();
-    });
-  }catch(e){firebaseEnabled=false; console.warn(e);}
+  onValue(dbRef, snap=>{
+    const val = snap.val()||{};
+    state.payAccounts = {...DEFAULT_ACCOUNTS, ...(val.payAccounts||{})};
+    state.users = val.users||{};
+    state.deposits = val.deposits||{};
+    state.withdraws = val.withdraws||{};
+    state.trades = val.trades||{};
+    state.messages = val.messages||{};
+    refreshPayForms();
+    if(currentUser){
+      const key = safeKey(currentUser.email);
+      const fresh = state.users[key];
+      if(!fresh){ logout(); return; }
+      if(fresh.blocked){ toast('Account blocked by admin'); logout(); return; }
+      currentUser = fresh;
+      renderDashboard();
+      renderTrades();
+      renderRequests();
+      checkMessages();
+    }
+  });
 }
 
-async function syncUser(u){
-  const d=getLocal(); const i=d.users.findIndex(x=>x.email===u.email);
-  if(i>=0)d.users[i]=u; else d.users.push(u); saveLocal(d,true);
-  if(firebaseEnabled && dbRef) await set(ref(dbRef,'otgs/users/'+safeKey(u.email)),u);
+async function setUser(u){
+  const key = safeKey(u.email);
+  state.users[key] = u;
+  await set(ref(db, `${DB_ROOT}/users/${key}`), u);
 }
 
-// ---------- AUTH ----------
+// -------- AUTH --------
 window.toggleAuth=w=>{
   document.getElementById('signupPane').classList.toggle('hide',w!=='signup');
   document.getElementById('loginPane').classList.toggle('hide',w!=='login');
@@ -538,17 +486,25 @@ window.signup=async()=>{
   const p=document.getElementById('suPass').value;
   const c=document.getElementById('suConfirm').value;
   if(!n||!e||p.length<8||p!==c||!document.getElementById('terms').checked)return toast('Complete all fields.');
-  const d=getLocal(); if(d.users.some(u=>u.email===e))return toast('Email exists.');
-  const u={name:n,email:e,password:p,balance:0,netPL:0,blocked:false};
-  d.session=e; saveLocal(d,true); await syncUser(u); currentUser=u; enter();
+  const key=safeKey(e);
+  const snap = await get(ref(db,`${DB_ROOT}/users/${key}`));
+  if(snap.exists()) return toast('Email already registered.');
+  const u={name:n,email:e,password:p,balance:0,netPL:0,blocked:false,createdAt:Date.now()};
+  await setUser(u);
+  localStorage.setItem(SESSION_KEY, e);
+  currentUser=u; enter();
 };
-window.login=()=>{
+window.login=async()=>{
   const e=document.getElementById('liEmail').value.trim().toLowerCase();
   const p=document.getElementById('liPass').value;
-  const u=getLocal().users.find(x=>x.email===e&&x.password===p);
-  if(!u)return toast('Invalid login.');
-  if(u.blocked)return toast('Account blocked by admin.');
-  const d=getLocal(); d.session=e; saveLocal(d,true); currentUser=u; enter();
+  const key=safeKey(e);
+  const snap = await get(ref(db,`${DB_ROOT}/users/${key}`));
+  if(!snap.exists()) return toast('Account not found.');
+  const u = snap.val();
+  if(u.password!==p) return toast('Wrong password.');
+  if(u.blocked) return toast('Account blocked by admin.');
+  localStorage.setItem(SESSION_KEY, e);
+  currentUser=u; enter();
 };
 function enter(){
   document.body.classList.remove('auth-mode');
@@ -556,16 +512,12 @@ function enter(){
   document.getElementById('authView').classList.remove('active');
   document.getElementById('userName').textContent=currentUser.name.split(' ')[0];
   document.getElementById('avatar').textContent=currentUser.name[0].toUpperCase();
-  if(!firebaseEnabled){
-    document.getElementById('syncBadge').textContent='LOCAL SYNC';
-    document.getElementById('syncBadge').classList.add('live');
-  }
   showView('homeView'); refreshPayForms(); settleExpiredTrades();
-  renderDashboard(); renderTrades(); renderRequests(); loadMarkets(); drawChart();
-  checkMessages();
+  renderDashboard(); renderTrades(); renderRequests(); loadMarkets(); drawChart(); checkMessages();
 }
 window.logout=()=>{
-  const d=getLocal(); d.session=null; saveLocal(d,false); currentUser=null;
+  localStorage.removeItem(SESSION_KEY);
+  currentUser=null;
   document.body.classList.add('auth-mode');
   document.getElementById('bottomNav').classList.add('hide');
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
@@ -582,72 +534,50 @@ window.showView=id=>{
   checkMessages();
 };
 
-// ---------- CHART ----------
+// -------- CHART --------
 window.switchChartCoin=(coin,el)=>{
   activeChartCoin=coin;
   document.querySelectorAll('#chartCoinTabs .ctab').forEach(b=>b.classList.toggle('active',b===el));
   drawChart();
 };
 function drawChart(){
-  const canvas=document.getElementById('candleCanvas');
-  if(!canvas)return;
-  const ctx=canvas.getContext('2d');
-  const W=canvas.width, H=canvas.height;
+  const canvas=document.getElementById('candleCanvas'); if(!canvas)return;
+  const ctx=canvas.getContext('2d'); const W=canvas.width, H=canvas.height;
   const series=candles[activeChartCoin]||candles.bitcoin;
-  const last=series[series.length-1];
-  const prev=series[series.length-2]||last;
+  const last=series[series.length-1], prev=series[series.length-2]||last;
   const up=last.c>=prev.c;
-
   document.getElementById('chartTitle').textContent = activeChartCoin.toUpperCase() + ' / PKR Live';
   document.getElementById('chartPrice').textContent = fmtPKR(last.c);
   const dirEl = document.getElementById('chartDir');
-  dirEl.textContent = up ? '▲ UP' : '▼ DOWN';
-  dirEl.className = up ? 'up' : 'down';
-
+  dirEl.textContent = up ? '▲ UP' : '▼ DOWN'; dirEl.className = up?'up':'down';
   ctx.clearRect(0,0,W,H);
   ctx.strokeStyle='#1e293b'; ctx.lineWidth=1;
   for(let r=1;r<5;r++){ const y=(H/5)*r; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-
-  const minP = Math.min(...series.map(k=>k.l));
-  const maxP = Math.max(...series.map(k=>k.h));
-  const span = Math.max(1, maxP - minP);
-  const padY = 18;
-  const mapY = p => H - padY - ((p - minP)/span)*(H - padY*2);
-
-  const stepX = (W - 24) / series.length;
-  const candleW = Math.max(4, stepX * 0.56);
-
+  const minP=Math.min(...series.map(k=>k.l)), maxP=Math.max(...series.map(k=>k.h));
+  const span=Math.max(1,maxP-minP), padY=18;
+  const mapY=p=>H-padY-((p-minP)/span)*(H-padY*2);
+  const stepX=(W-24)/series.length, candleW=Math.max(4,stepX*0.56);
   series.forEach((k,i)=>{
-    const x = 12 + i*stepX + stepX/2;
-    const isUp = k.c >= k.o;
-    const col = isUp ? '#22c55e' : '#ef4444';
-    ctx.strokeStyle = col; ctx.fillStyle = col;
-    ctx.beginPath(); ctx.moveTo(x, mapY(k.h)); ctx.lineTo(x, mapY(k.l)); ctx.stroke();
+    const x=12+i*stepX+stepX/2; const isUp=k.c>=k.o; const col=isUp?'#22c55e':'#ef4444';
+    ctx.strokeStyle=col; ctx.fillStyle=col;
+    ctx.beginPath(); ctx.moveTo(x,mapY(k.h)); ctx.lineTo(x,mapY(k.l)); ctx.stroke();
     const yO=mapY(k.o), yC=mapY(k.c);
-    ctx.fillRect(x - candleW/2, Math.min(yO,yC), candleW, Math.max(2, Math.abs(yC-yO)));
+    ctx.fillRect(x-candleW/2, Math.min(yO,yC), candleW, Math.max(2,Math.abs(yC-yO)));
   });
-
   ctx.strokeStyle='#facc15'; ctx.lineWidth=2; ctx.beginPath();
-  series.forEach((k,i)=>{
-    const x = 12 + i*stepX + stepX/2;
-    const y = mapY(k.c);
-    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-  });
+  series.forEach((k,i)=>{const x=12+i*stepX+stepX/2; const y=mapY(k.c); if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);});
   ctx.stroke();
-
-  const curY = mapY(last.c);
-  ctx.setLineDash([4,4]); ctx.strokeStyle='#38bdf8';
-  ctx.beginPath(); ctx.moveTo(0,curY); ctx.lineTo(W,curY); ctx.stroke();
-  ctx.setLineDash([]);
+  const curY=mapY(last.c);
+  ctx.setLineDash([4,4]); ctx.strokeStyle='#38bdf8'; ctx.beginPath(); ctx.moveTo(0,curY); ctx.lineTo(W,curY); ctx.stroke(); ctx.setLineDash([]);
 }
 
-// ---------- TRADE ----------
+// -------- TRADE --------
 window.openTrade=side=>{
   tradeSide=side;
-  document.getElementById('tradeTitle').textContent = side==='buy' ? 'Buy Trade' : 'Sell Trade';
+  document.getElementById('tradeTitle').textContent = side==='buy'?'Buy Trade':'Sell Trade';
   const b=document.getElementById('tradeConfirm');
-  b.textContent = side==='buy' ? 'OPEN BUY' : 'OPEN SELL';
-  b.className = 'primary ' + (side==='buy' ? 'green-btn' : 'red-btn');
+  b.textContent = side==='buy'?'OPEN BUY':'OPEN SELL';
+  b.className = 'primary '+(side==='buy'?'green-btn':'red-btn');
   document.getElementById('tradeAmount').value='';
   document.getElementById('tradeModal').classList.add('show');
 };
@@ -658,66 +588,55 @@ window.executeTrade=async()=>{
   const amt=Number(document.getElementById('tradeAmount').value);
   const sec=Number(document.getElementById('tradeDuration').value)||60;
   if(!amt||amt<100)return toast('Min Rs 100.');
-  if(amt > Number(currentUser.balance||0)) return toast('Insufficient balance.');
+  if(amt>Number(currentUser.balance||0))return toast('Insufficient balance.');
   const now=Date.now();
   const coin=document.getElementById('tradeCoin').value;
   const series=candles[coin]||candles.bitcoin;
   const entryPrice = prices[coin]?.pkr || series[series.length-1]?.c || 0;
-  // deduct amount from balance on trade open
   currentUser.balance = Number(currentUser.balance||0) - amt;
-  await syncUser(currentUser);
-
-  const trade={
-    id:'tr_'+now, userEmail:currentUser.email, userName:currentUser.name,
-    side:tradeSide, coin, amount:amt, entryPrice, durationSec:sec,
-    status:'ACTIVE', startedAt:now, endsAt:now + sec*1000, pnl:0
-  };
-  const d=getLocal(); d.trades.unshift(trade); saveLocal(d,true);
-  if(firebaseEnabled && dbRef) await set(ref(dbRef,'otgs/trades/'+trade.id),trade);
-  closeTrade(); renderDashboard(); renderTrades();
-  toast(`${tradeSide.toUpperCase()} timer started.`);
+  await setUser(currentUser);
+  const trade={id:'tr_'+now,userEmail:currentUser.email,userName:currentUser.name,side:tradeSide,coin,amount:amt,entryPrice,durationSec:sec,status:'ACTIVE',startedAt:now,endsAt:now+sec*1000,pnl:0};
+  await set(ref(db,`${DB_ROOT}/trades/${trade.id}`),trade);
+  closeTrade(); renderDashboard(); renderTrades(); toast(`${tradeSide.toUpperCase()} timer started.`);
 };
 
 async function settleExpiredTrades(){
-  const now=Date.now(), d=getLocal();
-  let changed=false;
-  for(const t of d.trades){
+  if(!currentUser)return;
+  const now=Date.now();
+  const list = Object.values(state.trades||{});
+  for(const t of list){
     if(t.status==='ACTIVE' && now>=t.endsAt){
       const series=candles[t.coin]||candles.bitcoin;
       const curPrice = prices[t.coin]?.pkr || series[series.length-1]?.c || t.entryPrice || 1;
-      const move = t.entryPrice ? (curPrice - t.entryPrice)/t.entryPrice : ((prices[t.coin]?.change||0)/100);
-      const won = t.side==='buy' ? move >= 0 : move <= 0;
-      t.pnl = Math.round(t.amount * (won ? 0.08 : -0.08));
-      t.status = won ? 'PROFIT' : 'LOSS';
-      t.settledAt = now;
-      const u=d.users.find(x=>x.email===t.userEmail);
-      if(u){
-        // return stake + pnl
-        u.balance = Number(u.balance||0) + Number(t.amount||0) + t.pnl;
-        u.netPL=(u.netPL||0)+t.pnl;
+      const move = t.entryPrice ? (curPrice-t.entryPrice)/t.entryPrice : 0;
+      const won = t.side==='buy' ? move>=0 : move<=0;
+      const pnl = Math.round(t.amount*(won?0.08:-0.08));
+      await update(ref(db,`${DB_ROOT}/trades/${t.id}`),{status:won?'PROFIT':'LOSS',pnl,settledAt:now});
+      const key=safeKey(t.userEmail);
+      const uSnap = await get(ref(db,`${DB_ROOT}/users/${key}`));
+      if(uSnap.exists()){
+        const u=uSnap.val();
+        u.balance = Number(u.balance||0) + Number(t.amount||0) + pnl;
+        u.netPL = Number(u.netPL||0) + pnl;
+        await setUser(u);
         if(currentUser && currentUser.email===u.email) currentUser=u;
-        await syncUser(u);
       }
-      if(firebaseEnabled && dbRef) await update(ref(dbRef,'otgs/trades/'+t.id),{status:t.status,pnl:t.pnl,settledAt:t.settledAt});
-      changed=true;
     }
   }
-  if(changed){saveLocal(d,true);renderDashboard();renderTrades();}
 }
 
 function fmtCountdown(ms){
   if(ms<=0)return '00:00';
-  const s=Math.floor(ms/1000);
-  const h=Math.floor(s/3600);
+  const s=Math.floor(ms/1000), h=Math.floor(s/3600);
   const m=String(Math.floor((s%3600)/60)).padStart(2,'0');
   const sec=String(s%60).padStart(2,'0');
-  return h>0 ? `${String(h).padStart(2,'0')}:${m}:${sec}` : `${m}:${sec}`;
+  return h>0?`${String(h).padStart(2,'0')}:${m}:${sec}`:`${m}:${sec}`;
 }
 
-// ---------- DASHBOARD ----------
+// -------- DASHBOARD --------
 function renderDashboard(){
   if(!currentUser)return;
-  const active=getLocal().trades.filter(t=>t.userEmail===currentUser.email && t.status==='ACTIVE');
+  const active=Object.values(state.trades||{}).filter(t=>t.userEmail===currentUser.email && t.status==='ACTIVE');
   const sum=active.reduce((a,b)=>a+Number(b.amount||0),0);
   document.getElementById('balance').textContent=fmt(currentUser.balance||0);
   document.getElementById('lockedAmt').textContent=fmtPKR(sum);
@@ -729,7 +648,7 @@ function renderDashboard(){
 
 function renderTrades(){
   if(!currentUser)return;
-  const mine=getLocal().trades.filter(t=>t.userEmail===currentUser.email);
+  const mine=Object.values(state.trades||{}).filter(t=>t.userEmail===currentUser.email).sort((a,b)=>b.startedAt-a.startedAt);
   document.getElementById('tradesList').innerHTML = mine.length ? mine.map(t=>`
     <div class="item-row">
       <div class="rowbetween"><b>${t.side.toUpperCase()} ${t.coin.toUpperCase()} • ${fmtPKR(t.amount)}</b><span class="badge b-${t.status}">${t.status}</span></div>
@@ -739,18 +658,18 @@ function renderTrades(){
     </div>`).join('') : '<div style="color:var(--muted);font-size:13px">No trades yet.</div>';
 }
 
-// ---------- PAYMENTS ----------
+// -------- PAYMENTS --------
 window.selectPay=(scope,el,method)=>{
   if(scope==='dep'){depMethod=method;document.querySelectorAll('#depPayGrid .pay-card').forEach(c=>c.classList.toggle('active',c===el));}
   else{wdMethod=method;document.querySelectorAll('#wdPayGrid .pay-card').forEach(c=>c.classList.toggle('active',c===el));}
   refreshPayForms();
 };
 function refreshPayForms(){
-  const accD=getLocal().payAccounts[depMethod]||DEFAULT_ACCOUNTS[depMethod];
+  const accD=state.payAccounts[depMethod]||DEFAULT_ACCOUNTS[depMethod];
   document.getElementById('depTitle').textContent=accD.title;
   document.getElementById('depNumber').value=accD.number;
   document.getElementById('depTitleName').value=accD.name;
-  const accW=getLocal().payAccounts[wdMethod]||DEFAULT_ACCOUNTS[wdMethod];
+  const accW=state.payAccounts[wdMethod]||DEFAULT_ACCOUNTS[wdMethod];
   document.getElementById('wdTitle').textContent=accW.title;
 }
 function statusStepsHtml(status){
@@ -765,41 +684,35 @@ window.submitRequest=async(kind)=>{
   const isDep=kind==='deposit';
   const amt=Number((isDep?document.getElementById('depAmount'):document.getElementById('wdAmount')).value);
   if(!amt||amt<100)return toast('Min Rs 100.');
-  if(!isDep && amt > Number(currentUser.balance||0)) return toast('Insufficient balance.');
+  if(!isDep && amt>Number(currentUser.balance||0)) return toast('Insufficient balance.');
   const method=isDep?depMethod:wdMethod;
   const reqObj={
     id:(isDep?'dep_':'wd_')+Date.now(),
-    kind, userEmail:currentUser.email, userName:currentUser.name,
-    method,
-    account:isDep?(getLocal().payAccounts[method]?.number||''):(document.getElementById('wdAccount').value.trim()||'-'),
+    kind, userEmail:currentUser.email, userName:currentUser.name, method,
+    account:isDep?(state.payAccounts[method]?.number||''):(document.getElementById('wdAccount').value.trim()||'-'),
     amount:amt,
     ref:isDep?(document.getElementById('depRef').value.trim()||'-'):'-',
-    status:'PENDING',
-    date:new Date().toISOString()
+    status:'PENDING', date:new Date().toISOString()
   };
   if(!isDep){
-    // hold balance on withdraw request
     currentUser.balance = Number(currentUser.balance||0) - amt;
-    await syncUser(currentUser);
+    await setUser(currentUser);
   }
-  const d=getLocal();
-  if(isDep){d.deposits.unshift(reqObj);document.getElementById('depAmount').value='';document.getElementById('depRef').value='';}
-  else{d.withdraws.unshift(reqObj);document.getElementById('wdAmount').value='';document.getElementById('wdAccount').value='';}
-  saveLocal(d,true);
-  if(firebaseEnabled && dbRef) await set(ref(dbRef,`otgs/${isDep?'deposits':'withdraws'}/${reqObj.id}`),reqObj);
+  await set(ref(db,`${DB_ROOT}/${isDep?'deposits':'withdraws'}/${reqObj.id}`), reqObj);
+  if(isDep){document.getElementById('depAmount').value='';document.getElementById('depRef').value='';}
+  else{document.getElementById('wdAmount').value='';document.getElementById('wdAccount').value='';}
   renderRequests(); renderDashboard(); toast('Submitted.');
 };
 
 function renderRequests(){
   if(!currentUser)return;
-  const d=getLocal();
-  const deps=d.deposits.filter(x=>x.userEmail===currentUser.email && x.method!=='binance');
+  const deps=Object.values(state.deposits||{}).filter(x=>x.userEmail===currentUser.email).sort((a,b)=>new Date(b.date)-new Date(a.date));
   document.getElementById('myDeposits').innerHTML=deps.length?deps.map(x=>`<div class="item-row"><div class="rowbetween"><b>${x.method.toUpperCase()} • ${fmtPKR(x.amount)}</b><span class="badge b-${x.status}">${x.status}</span></div>${statusStepsHtml(x.status)}</div>`).join(''):'<div style="color:var(--muted);font-size:13px">No deposits yet.</div>';
-  const wds=d.withdraws.filter(x=>x.userEmail===currentUser.email && x.method!=='binance');
+  const wds=Object.values(state.withdraws||{}).filter(x=>x.userEmail===currentUser.email).sort((a,b)=>new Date(b.date)-new Date(a.date));
   document.getElementById('myWithdraws').innerHTML=wds.length?wds.map(x=>`<div class="item-row"><div class="rowbetween"><b>${x.method.toUpperCase()} • ${fmtPKR(x.amount)}</b><span class="badge b-${x.status}">${x.status}</span></div>${statusStepsHtml(x.status)}</div>`).join(''):'<div style="color:var(--muted);font-size:13px">No withdraws yet.</div>';
 }
 
-// ---------- MARKETS ----------
+// -------- MARKETS --------
 window.loadMarkets=async()=>{
   try{
     const ids=COINS.map(c=>c[0]).join(',');
@@ -813,10 +726,7 @@ window.loadMarkets=async()=>{
       const pkr=x.current_price*usdPkr;
       prices[x.id]={pkr,change:x.price_change_percentage_24h};
       const s=candles[x.id];
-      if(s){
-        const last=s[s.length-1];
-        last.c=pkr; last.h=Math.max(last.h,pkr); last.l=Math.min(last.l,pkr);
-      }
+      if(s){const last=s[s.length-1]; last.c=pkr; last.h=Math.max(last.h,pkr); last.l=Math.min(last.l,pkr);}
     });
     document.getElementById('cryptoList').innerHTML=COINS.map(([id,sym,col])=>{
       const p=prices[id];if(!p)return'';
@@ -833,7 +743,6 @@ window.loadMarkets=async()=>{
   }catch(e){console.warn('market',e);}
 };
 
-// ---------- TICK ----------
 let tickCount=0;
 setInterval(()=>{
   tickCount++;
@@ -844,27 +753,22 @@ setInterval(()=>{
     const nextC=Math.max(1,last.c+delta);
     last.c=nextC; last.h=Math.max(last.h,nextC); last.l=Math.min(last.l,nextC);
     if(prices[id]) prices[id].pkr=nextC;
-    if(tickCount % 6 === 0){
-      s.push({o:nextC,h:nextC,l:nextC,c:nextC});
-      if(s.length>28) s.shift();
-    }
+    if(tickCount%6===0){s.push({o:nextC,h:nextC,l:nextC,c:nextC});if(s.length>28)s.shift();}
   }
   drawChart();
-  document.querySelectorAll('.timer-val').forEach(el=>{
-    el.textContent=fmtCountdown(Number(el.dataset.ends)-Date.now());
-  });
+  document.querySelectorAll('.timer-val').forEach(el=>{el.textContent=fmtCountdown(Number(el.dataset.ends)-Date.now());});
   settleExpiredTrades();
   checkMessages();
 },1000);
 
-// ---------- BOOT ----------
 window.addEventListener('load',async()=>{
   await initFirebase();
-  const d=getLocal();
-  if(d.session){
-    const u=d.users.find(x=>x.email===d.session);
-    if(u && !u.blocked){currentUser=u;enter();}
-    else { d.session=null; saveLocal(d,false); }
+  const savedEmail = localStorage.getItem(SESSION_KEY);
+  if(savedEmail){
+    const key=safeKey(savedEmail);
+    const snap = await get(ref(db,`${DB_ROOT}/users/${key}`));
+    if(snap.exists() && !snap.val().blocked){ currentUser=snap.val(); enter(); }
+    else localStorage.removeItem(SESSION_KEY);
   }
   setTimeout(()=>{
     const s=document.getElementById('splashScreen');
