@@ -2,760 +2,372 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<title>OTGS Crypto Wallet</title>
-<link rel="icon" href="https://i.postimg.cc/rFznfBqZ/1798077936135.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b1220">
+<title>OTGS Wallet</title>
 <style>
-:root{
-  --bg:#ffffff;--panel:#f8fafc;--line:#e2e8f0;--gold:#b98b2f;--muted:#64748b;
-  --green:#16a34a;--red:#dc2626;--ink:#0f172a;--radius:18px;
-}
+:root{--bg:#0b1220;--card:#111a2e;--line:#22314f;--ink:#f8fafc;--muted:#94a3b8;--gold:#f59e0b;--green:#22c55e;--red:#ef4444;--blue:#38bdf8}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-html,body{touch-action:pan-y;overscroll-behavior-x:none}
-body{background:radial-gradient(ellipse at 50% -15%,#eef6f0 0,transparent 45%),var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;padding-bottom:108px;min-height:100vh;overflow-x:hidden}
-body.auth-mode{padding-bottom:28px}
-button,input,select{font:inherit;outline:none;border:0;background:none;color:inherit}
-button{cursor:pointer}
-button:active{transform:scale(.97)}
-.wrap{max-width:520px;margin:auto;padding:0 18px}
-
-/* Splash */
-.splash{position:fixed;inset:0;z-index:500;background:#fff;display:grid;place-items:center;transition:opacity .45s ease,visibility .45s ease}
-.splash.hide-splash{opacity:0;visibility:hidden;pointer-events:none}
-.splash-box{display:grid;justify-items:center;gap:12px}
-.splash-logo{width:96px;height:96px;border-radius:22px;object-fit:contain;border:1px solid #e2e8f0;padding:6px}
-.splash-bar{width:160px;height:4px;border-radius:999px;background:#e2e8f0;overflow:hidden}
-.splash-bar i{display:block;height:100%;width:55%;background:linear-gradient(90deg,var(--gold),#eab308);animation:bar 1.1s ease-in-out infinite alternate}
-@keyframes bar{from{width:20%}to{width:100%}}
-
-/* Top */
-.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font:800 16px Manrope}
-.logo-frame{width:38px;height:38px;border-radius:11px;padding:3px;border:1px solid #e2e8f0;display:grid;place-items:center;background:#fff}
-.logo-frame img{width:100%;height:100%;object-fit:contain;border-radius:8px}
-.sync-pill{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:#f1f5f9;color:#334155;border:1px solid var(--line)}
-.sync-pill.live{background:#dcfce7;color:#166534;border-color:#86efac}
-.avatar{width:38px;height:38px;border-radius:50%;background:#fef3c7;color:#92400e;display:grid;place-items:center;font-weight:800;font-size:13px;border:1px solid #fcd34d}
-
-/* Views */
-.view{display:none;animation:fade .25s ease}
-.view.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-.banner-wrap{margin:14px 0 6px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
-.banner-wrap img{width:100%;max-height:166px;object-fit:cover;display:block}
-
-/* Ticker */
-.ticker-wrap{margin:10px 0 4px;background:#f8fafc;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.ticker-track{display:flex;width:max-content;gap:10px;padding:8px 10px;animation:marquee 28s linear infinite}
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.tick-item{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
-.up{color:var(--green)}.down{color:var(--red)}
-
-.hero{padding:14px 0 8px}
-.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1.4px;font-weight:800;text-transform:uppercase;margin-bottom:5px}
-.h1{font:800 24px Manrope}
-
-.balance-card{background:linear-gradient(145deg,#ffffff 0%,#f8fafc 100%);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0}
-.bal-amount{font:800 33px Manrope;margin:6px 0 4px}
-.bal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.bal-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
-.bal-stat span{font-size:10px;color:var(--muted);display:block}
-.bal-stat b{font-size:13px;margin-top:3px;display:block}
-
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 14px}
-.action-btn{border-radius:14px;padding:14px;font-weight:800;font-size:14px}
-.buy-btn{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;box-shadow:0 6px 18px rgba(22,163,74,.22)}
-.sell-btn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;box-shadow:0 6px 18px rgba(220,38,38,.2)}
-
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
-.chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.chart-tabs{display:flex;gap:6px}
-.ctab{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;background:#f1f5f9;color:#475569}
-.ctab.active{background:#0f172a;color:#fff}
-.chart-canvas{width:100%;height:220px;display:block;border-radius:14px;background:#0b1220;border:1px solid #1e293b}
-.chart-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
-
-.crypto-list{display:grid;gap:10px}
-.crypto-row{display:grid;grid-template-columns:auto 1fr 72px auto;gap:10px;align-items:center;padding:9px 11px;background:#fff;border:1px solid var(--line);border-radius:14px}
-.coin-icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
-.spark{width:72px;height:28px}.spark polyline{fill:none;stroke-width:2}.spark.up polyline{stroke:var(--green)}.spark.down polyline{stroke:var(--red)}
-
-.item-row{padding:12px 0;border-bottom:1px solid var(--line)}
-.item-row:last-child{border:0}
-.rowbetween{display:flex;justify-content:space-between;align-items:center;gap:10px}
-
-.countdown{margin-top:8px;padding:8px 11px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:12px;font-weight:800;display:flex;justify-content:space-between}
-
-/* 3-step status bar: PENDING -> APPROVED -> SUCCESS */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
-.step{font-size:10.5px;font-weight:800;text-align:center;padding:5px 6px;border-radius:8px;background:#f1f5f9;color:#64748b;border:1px solid #e2e8f0}
-.step.done{background:#dcfce7;color:#166534;border-color:#86efac}
-.step.current{background:#fef3c7;color:#92400e;border-color:#fcd34d}
-.step.rej{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
-
-.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
-.b-ACTIVE,.b-PENDING{background:#fef3c7;color:#92400e}
-.b-PROFIT,.b-APPROVED,.b-SUCCESS{background:#dcfce7;color:#166534}
-.b-LOSS,.b-REJECTED{background:#fee2e2;color:#991b1b}
-
-.auth{max-width:440px;margin:24px auto;padding:22px}
-.formgrid{display:grid;gap:12px}
-.field label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:5px}
-.field input,.field select{width:100%;background:#f8fafc;border:1px solid #cbd5e1;padding:12px;border-radius:12px;font-size:14px}
-.primary{width:100%;border-radius:12px;padding:13px;background:linear-gradient(120deg,#eab308,#b98b2f);color:#fff;font-weight:900;margin-top:6px}
-.green-btn{background:linear-gradient(120deg,#22c55e,#15803d);color:#fff}
-.red-btn{background:linear-gradient(120deg,#ef4444,#b91c1c);color:#fff}
-.dark-btn{background:#0f172a;color:#fff}
-.switch{color:var(--gold);font-weight:800}
-
-.pay-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
-.pay-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;align-items:center;gap:10px}
-.pay-card.active{border-color:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.12)}
-.pay-badge{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:12px}
-
-/* Bottom Nav */
-.bottom-nav{
-  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
-  width:min(500px,calc(100% - 28px));
-  background:#ffffff;border:1px solid var(--line);border-radius:22px;
-  padding:8px 6px;display:grid;grid-template-columns:repeat(5,1fr);
-  z-index:120;box-shadow:0 12px 28px rgba(15,23,42,.14);
-}
-.nav-btn{display:grid;justify-items:center;gap:3px;color:#64748b;font-size:10px;font-weight:700;padding:6px 2px;border-radius:12px}
-.nav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.nav-btn.active{color:var(--ink);background:#f1f5f9}
-
-.modalbg{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:200;display:none;align-items:flex-end;justify-content:center}
-.modalbg.show{display:flex}
-.modal{background:#fff;border-radius:22px 22px 0 0;padding:20px;width:min(500px,100%)}
-.close{float:right;background:#f1f5f9;border-radius:50%;width:30px;height:30px}
-.toast{position:fixed;top:74px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 16px;border-radius:12px;z-index:300;display:none;font-size:12px}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:92px;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;font-size:17px;letter-spacing:.3px}.brand span{color:var(--gold)}
+.pill{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;border:1px solid var(--line)}
+.pill.ok{background:rgba(34,197,94,.16);color:#86efac;border-color:rgba(34,197,94,.4)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.bal{font-size:32px;font-weight:900;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat span{font-size:10px;color:var(--muted);display:block}.stat b{font-size:14px;margin-top:2px;display:block}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+button,input,select{font:inherit;outline:none;border-radius:12px}
+button{border:0;padding:12px;font-weight:800;cursor:pointer;color:#fff}
+button:active{transform:scale(.98)}
+.btn-g{background:var(--green)}.btn-r{background:var(--red)}.btn-gold{background:var(--gold);color:#0b1220}.btn-dark{background:#1e293b;border:1px solid var(--line)}
+input,select{width:100%;background:#0b1220;border:1px solid var(--line);color:var(--ink);padding:11px 12px;font-size:14px}
+.field{margin-bottom:10px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:700}
+canvas{width:100%;height:220px;display:block;background:#070d19;border:1px solid var(--line);border-radius:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{padding:6px 10px;font-size:11px;background:#0b1220;border:1px solid var(--line);color:var(--muted)}
+.tab.active{background:var(--gold);color:#0b1220;border-color:var(--gold)}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pay{background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:12px;font-weight:800;text-align:center;color:var(--ink)}
+.pay.active{border-color:var(--green);background:rgba(34,197,94,.12)}
+.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.badge{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.PENDING,.ACTIVE{background:rgba(245,158,11,.18);color:#fcd34d}
+.APPROVED,.SUCCESS,.PROFIT{background:rgba(34,197,94,.18);color:#86efac}
+.REJECTED,.LOSS{background:rgba(239,68,68,.18);color:#fca5a5}
+.nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(500px,calc(100% - 24px));background:#111a2e;border:1px solid var(--line);border-radius:18px;padding:6px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;z-index:60}
+.nav button{background:transparent;color:var(--muted);padding:9px 4px;font-size:11px}
+.nav button.active{background:#1e293b;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:90}
+.modal.show{display:flex}.modal-box{width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px}
+.toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#0f172a;border:1px solid var(--gold);color:#fff;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:800;display:none;z-index:120}
 .hide{display:none!important}
+.muted{color:var(--muted);font-size:12px}
 </style>
 </head>
-<body class="auth-mode">
-
-<div class="splash" id="splashScreen">
-  <div class="splash-box">
-    <img class="splash-logo" src="https://i.postimg.cc/rFznfBqZ/1798077936135.jpg" alt="Logo">
-    <div style="font:800 22px Manrope">OTGS Wallet</div>
-    <div class="splash-bar"><i></i></div>
-  </div>
-</div>
+<body>
 
 <header class="top">
-  <div class="brand">
-    <div class="logo-frame"><img src="https://i.postimg.cc/rFznfBqZ/1798077936135.jpg" alt="OTGS"></div>
-    <span>OTGS <span style="color:var(--gold)">Wallet</span></span>
-  </div>
-  <div style="display:flex;align-items:center;gap:8px">
-    <span class="sync-pill" id="syncBadge">SYNC</span>
-    <div class="avatar" id="avatar">G</div>
+  <div class="brand">OTGS <span>Wallet</span></div>
+  <div class="row" style="gap:6px">
+    <span class="pill" id="syncPill">SYNCING</span>
+    <span class="pill" id="userPill">Guest</span>
   </div>
 </header>
 
 <main class="wrap">
   <!-- AUTH -->
-  <section id="authView" class="view active">
-    <div class="auth card">
-      <div style="display:grid;justify-items:center;margin-bottom:12px">
-        <div class="logo-frame" style="width:64px;height:64px"><img src="https://i.postimg.cc/rFznfBqZ/1798077936135.jpg" alt="OTGS"></div>
-      </div>
-      <div id="signupPane">
-        <h1 style="text-align:center;margin-bottom:14px">Create account</h1>
-        <div class="formgrid">
-          <div class="field"><label>Full name</label><input id="suName" placeholder="Your full name"></div>
-          <div class="field"><label>Email</label><input id="suEmail" type="email" placeholder="name@example.com"></div>
-          <div class="field"><label>Password</label><input id="suPass" type="password" placeholder="At least 8 chars"></div>
-          <div class="field"><label>Confirm password</label><input id="suConfirm" type="password" placeholder="Repeat password"></div>
-          <label style="display:flex;gap:8px;font-size:12px;color:var(--muted)"><input id="terms" type="checkbox"> Agree to Terms</label>
-          <button type="button" class="primary" onclick="signup()">CREATE ACCOUNT</button>
-        </div>
-        <p style="text-align:center;margin-top:12px;font-size:13px">Already registered? <button type="button" class="switch" onclick="toggleAuth('login')">Log in</button></p>
-      </div>
-      <div id="loginPane" class="hide">
-        <h1 style="text-align:center;margin-bottom:14px">Login</h1>
-        <div class="formgrid">
-          <div class="field"><label>Email</label><input id="liEmail" type="email" placeholder="name@example.com"></div>
-          <div class="field"><label>Password</label><input id="liPass" type="password" placeholder="Password"></div>
-          <button type="button" class="primary" onclick="login()">LOGIN</button>
-        </div>
-        <p style="text-align:center;margin-top:12px;font-size:13px">New here? <button type="button" class="switch" onclick="toggleAuth('signup')">Create account</button></p>
-      </div>
+  <section id="authSec" class="card">
+    <div id="regBox">
+      <h2 style="margin-bottom:12px">Create Account</h2>
+      <div class="field"><label>Full Name</label><input id="rName" placeholder="Ali Khan"></div>
+      <div class="field"><label>Email</label><input id="rEmail" type="email" placeholder="ali@example.com"></div>
+      <div class="field"><label>Password</label><input id="rPass" type="password" placeholder="min 6 chars"></div>
+      <button class="btn-gold" style="width:100%" onclick="registerUser()">Create Account</button>
+      <p class="muted" style="margin-top:10px;text-align:center">Already registered? <a href="#" onclick="switchAuth('login');return false" style="color:var(--gold);font-weight:800">Login</a></p>
+    </div>
+    <div id="logBox" class="hide">
+      <h2 style="margin-bottom:12px">Login</h2>
+      <div class="field"><label>Email</label><input id="lEmail" type="email" placeholder="ali@example.com"></div>
+      <div class="field"><label>Password</label><input id="lPass" type="password" placeholder="password"></div>
+      <button class="btn-gold" style="width:100%" onclick="loginUser()">Login</button>
+      <p class="muted" style="margin-top:10px;text-align:center">New user? <a href="#" onclick="switchAuth('reg');return false" style="color:var(--gold);font-weight:800">Register</a></p>
     </div>
   </section>
 
   <!-- HOME -->
-  <section id="homeView" class="view">
-    <div class="banner-wrap"><img src="https://i.postimg.cc/FKbDfmxV/1798078066175.png" alt="Banner"></div>
-    <div class="ticker-wrap"><div class="ticker-track" id="marketTicker"><div class="tick-item">Loading…</div></div></div>
-
-    <div class="hero">
-      <div class="eyebrow">DASHBOARD</div>
-      <div class="h1">Welcome, <span id="userName">Trader</span></div>
-    </div>
-
-    <div class="balance-card">
-      <div style="font-size:12px;color:var(--muted)">Balance</div>
-      <div class="bal-amount">Rs <span id="balance">0</span> <small style="font-size:14px;color:var(--muted)">PKR</small></div>
-      <div class="bal-stats">
-        <div class="bal-stat"><span>Open Trades</span><b id="lockedAmt">Rs 0</b></div>
-        <div class="bal-stat"><span>Net P/L</span><b id="totalPL">Rs 0</b></div>
-        <div class="bal-stat"><span>Running</span><b id="activeCount">0</b></div>
+  <section id="homeView" class="hide">
+    <div class="card">
+      <div class="muted">Available Balance</div>
+      <div class="bal">Rs <span id="balVal">0</span></div>
+      <div class="stats">
+        <div class="stat"><span>Open Trades</span><b id="openAmt">Rs 0</b></div>
+        <div class="stat"><span>Net P/L</span><b id="pnlVal">Rs 0</b></div>
+        <div class="stat"><span>Active</span><b id="actCnt">0</b></div>
+      </div>
+      <div class="grid2">
+        <button class="btn-g" onclick="openTrade('buy')">BUY</button>
+        <button class="btn-r" onclick="openTrade('sell')">SELL</button>
       </div>
     </div>
 
-    <div class="actions">
-      <button type="button" class="action-btn buy-btn" onclick="openTrade('buy')">BUY</button>
-      <button type="button" class="action-btn sell-btn" onclick="openTrade('sell')">SELL</button>
-    </div>
-
-    <!-- LIVE CANDLE + LINE CHART -->
     <div class="card">
-      <div class="chart-head">
+      <div class="row" style="margin-bottom:10px">
         <div>
-          <h3 id="chartTitle">BTC / PKR Live</h3>
-          <div style="font-size:12px;color:var(--muted)" id="chartPrice">Rs 0</div>
+          <b id="cTitle">BTC / PKR</b>
+          <div class="muted" id="cPrice">Rs 0</div>
         </div>
-        <div class="chart-tabs" id="chartCoinTabs">
-          <button type="button" class="ctab active" data-coin="bitcoin" onclick="switchChartCoin('bitcoin',this)">BTC</button>
-          <button type="button" class="ctab" data-coin="ethereum" onclick="switchChartCoin('ethereum',this)">ETH</button>
-          <button type="button" class="ctab" data-coin="tether" onclick="switchChartCoin('tether',this)">USDT</button>
-          <button type="button" class="ctab" data-coin="solana" onclick="switchChartCoin('solana',this)">SOL</button>
+        <div class="tabs" id="cTabs">
+          <button class="tab active" onclick="setCoin('BTC',this)">BTC</button>
+          <button class="tab" onclick="setCoin('ETH',this)">ETH</button>
+          <button class="tab" onclick="setCoin('USDT',this)">USDT</button>
+          <button class="tab" onclick="setCoin('SOL',this)">SOL</button>
         </div>
       </div>
-      <canvas class="chart-canvas" id="candleCanvas" width="460" height="220"></canvas>
-      <div class="chart-meta">
-        <span>Candles + Price Line</span>
-        <span id="chartDir" class="up">LIVE</span>
+      <canvas id="chart" width="460" height="220"></canvas>
+      <div class="row" style="margin-top:8px">
+        <span class="muted">Candles + Price Line</span>
+        <b id="cDir" style="color:var(--green)">LIVE</b>
       </div>
     </div>
+  </section>
 
+  <!-- DEPOSIT (NO BINANCE) -->
+  <section id="depView" class="hide">
     <div class="card">
-      <div class="rowbetween" style="margin-bottom:10px"><h3>Markets</h3><button type="button" style="color:var(--green);font-size:12px;font-weight:700" onclick="loadMarkets()">Refresh</button></div>
-      <div class="crypto-list" id="cryptoList">Loading…</div>
-    </div>
-  </section>
-
-  <!-- DEPOSIT -->
-  <section id="depositView" class="view">
-    <div class="hero"><div class="eyebrow">DEPOSIT</div><div class="h1">Deposit</div></div>
-    <div class="pay-grid" id="depPayGrid">
-      <div class="pay-card active" data-method="jazzcash" onclick="selectPay('dep',this,'jazzcash')"><div class="pay-badge" style="background:#b91c1c">JC</div><div><b>JazzCash</b></div></div>
-      <div class="pay-card" data-method="easypaisa" onclick="selectPay('dep',this,'easypaisa')"><div class="pay-badge" style="background:#00a651">EP</div><div><b>Easypaisa</b></div></div>
-      <div class="pay-card" data-method="sadapay" onclick="selectPay('dep',this,'sadapay')"><div class="pay-badge" style="background:#ff5a5f">SP</div><div><b>SadaPay</b></div></div>
-      <div class="pay-card" data-method="nayapay" onclick="selectPay('dep',this,'nayapay')"><div class="pay-badge" style="background:#1d4ed8">NP</div><div><b>NayaPay</b></div></div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h3 id="depTitle" style="margin-bottom:10px">JazzCash</h3>
-      <div class="formgrid">
-        <div class="field"><label>Account Number</label><input id="depNumber" readonly></div>
-        <div class="field"><label>Account Title</label><input id="depTitleName" readonly></div>
-        <div class="field"><label>Amount (PKR)</label><input id="depAmount" type="number" min="100" placeholder="5000"></div>
-        <div class="field"><label>TRX / Reference</label><input id="depRef" placeholder="Optional"></div>
-        <button type="button" class="primary green-btn" onclick="submitRequest('deposit')">SUBMIT</button>
+      <h2 style="margin-bottom:10px">Deposit (PKR)</h2>
+      <div class="pay-grid" id="depGrid">
+        <button class="pay active" onclick="pickPay('dep','jazzcash',this)">JazzCash</button>
+        <button class="pay" onclick="pickPay('dep','easypaisa',this)">Easypaisa</button>
+        <button class="pay" onclick="pickPay('dep','sadapay',this)">SadaPay</button>
+        <button class="pay" onclick="pickPay('dep','nayapay',this)">NayaPay</button>
       </div>
+      <div class="field"><label>Account Number</label><input id="depNum" readonly></div>
+      <div class="field"><label>Account Title</label><input id="depTitle" readonly></div>
+      <div class="field"><label>Amount (PKR)</label><input id="depAmt" type="number" placeholder="5000"></div>
+      <div class="field"><label>TRX / Ref</label><input id="depRef" placeholder="Optional"></div>
+      <button class="btn-g" style="width:100%" onclick="sendReq('deposit')">Submit Deposit</button>
     </div>
-    <div class="card"><div id="myDeposits"><div style="color:var(--muted);font-size:13px">No deposits yet.</div></div></div>
+    <div class="card"><h3>My Deposits</h3><div id="myDeps" class="muted">None</div></div>
   </section>
 
-  <!-- WITHDRAW -->
-  <section id="withdrawView" class="view">
-    <div class="hero"><div class="eyebrow">WITHDRAW</div><div class="h1">Withdraw</div></div>
-    <div class="pay-grid" id="wdPayGrid">
-      <div class="pay-card active" data-method="jazzcash" onclick="selectPay('wd',this,'jazzcash')"><div class="pay-badge" style="background:#b91c1c">JC</div><div><b>JazzCash</b></div></div>
-      <div class="pay-card" data-method="easypaisa" onclick="selectPay('wd',this,'easypaisa')"><div class="pay-badge" style="background:#00a651">EP</div><div><b>Easypaisa</b></div></div>
-      <div class="pay-card" data-method="sadapay" onclick="selectPay('wd',this,'sadapay')"><div class="pay-badge" style="background:#ff5a5f">SP</div><div><b>SadaPay</b></div></div>
-      <div class="pay-card" data-method="nayapay" onclick="selectPay('wd',this,'nayapay')"><div class="pay-badge" style="background:#1d4ed8">NP</div><div><b>NayaPay</b></div></div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h3 id="wdTitle" style="margin-bottom:10px">JazzCash</h3>
-      <div class="formgrid">
-        <div class="field"><label>Receiving Number</label><input id="wdAccount" placeholder="03xx xxxxxxx"></div>
-        <div class="field"><label>Amount (PKR)</label><input id="wdAmount" type="number" min="100" placeholder="5000"></div>
-        <button type="button" class="primary dark-btn" onclick="submitRequest('withdraw')">SUBMIT</button>
-      </div>
-    </div>
-    <div class="card"><div id="myWithdraws"><div style="color:var(--muted);font-size:13px">No withdraws yet.</div></div></div>
-  </section>
-
-  <!-- PROFIT & TIMERS -->
-  <section id="profitView" class="view">
-    <div class="hero"><div class="eyebrow">TRADES</div><div class="h1">Profit Status</div></div>
+  <!-- WITHDRAW (NO BINANCE) -->
+  <section id="wdView" class="hide">
     <div class="card">
-      <div class="rowbetween"><span>Open Volume</span><b id="profitLocked">Rs 0</b></div>
-      <div class="rowbetween" style="margin-top:8px"><span>Net P/L</span><b id="profitPL">Rs 0</b></div>
+      <h2 style="margin-bottom:10px">Withdraw (PKR)</h2>
+      <div class="pay-grid" id="wdGrid">
+        <button class="pay active" onclick="pickPay('wd','jazzcash',this)">JazzCash</button>
+        <button class="pay" onclick="pickPay('wd','easypaisa',this)">Easypaisa</button>
+        <button class="pay" onclick="pickPay('wd','sadapay',this)">SadaPay</button>
+        <button class="pay" onclick="pickPay('wd','nayapay',this)">NayaPay</button>
+      </div>
+      <div class="field"><label>Receiving Number</label><input id="wdAcc" placeholder="03xx xxxxxxx"></div>
+      <div class="field"><label>Amount (PKR)</label><input id="wdAmt" type="number" placeholder="2000"></div>
+      <button class="btn-gold" style="width:100%" onclick="sendReq('withdraw')">Submit Withdraw</button>
     </div>
-    <div class="card"><div id="tradesList"><div style="color:var(--muted);font-size:13px">No trades yet.</div></div></div>
+    <div class="card"><h3>My Withdrawals</h3><div id="myWds" class="muted">None</div></div>
+  </section>
+
+  <!-- TRADES -->
+  <section id="trView" class="hide">
+    <div class="card"><h3>My Trades & Timers</h3><div id="myTrades" class="muted">None</div></div>
   </section>
 </main>
 
-<!-- BOTTOM NAV WITH ICONS -->
-<nav class="bottom-nav hide" id="bottomNav">
-  <button type="button" class="nav-btn" onclick="logout()">
-    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-    <span>Logout</span>
-  </button>
-  <button type="button" class="nav-btn" data-view="profitView" onclick="showView('profitView')">
-    <svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>
-    <span>Profit</span>
-  </button>
-  <button type="button" class="nav-btn" data-view="withdrawView" onclick="showView('withdrawView')">
-    <svg viewBox="0 0 24 24"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
-    <span>Withdraw</span>
-  </button>
-  <button type="button" class="nav-btn" data-view="depositView" onclick="showView('depositView')">
-    <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
-    <span>Deposit</span>
-  </button>
-  <button type="button" class="nav-btn active" data-view="homeView" onclick="showView('homeView')">
-    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-    <span>Home</span>
-  </button>
+<nav class="nav hide" id="navBar">
+  <button class="active" data-v="homeView" onclick="go('homeView')">Home</button>
+  <button data-v="depView" onclick="go('depView')">Deposit</button>
+  <button data-v="wdView" onclick="go('wdView')">Withdraw</button>
+  <button data-v="trView" onclick="go('trView')">Trades</button>
+  <button onclick="logout()">Logout</button>
 </nav>
 
-<!-- BUY/SELL TIMER MODAL -->
-<div class="modalbg" id="tradeModal" onclick="if(event.target===this)closeTrade()">
-  <div class="modal">
-    <button type="button" class="close" onclick="closeTrade()">×</button>
-    <h2 id="tradeTitle" style="margin-bottom:12px">Buy</h2>
-    <div class="formgrid">
-      <div class="field"><label>Asset</label>
-        <select id="tradeCoin">
-          <option value="bitcoin">Bitcoin (BTC)</option>
-          <option value="ethereum">Ethereum (ETH)</option>
-          <option value="tether">Tether (USDT)</option>
-          <option value="solana">Solana (SOL)</option>
-        </select>
-      </div>
-      <div class="field"><label>Timer (Duration)</label>
-        <select id="tradeDuration">
-          <option value="60">1 Minute (01:00)</option>
-          <option value="300">5 Minutes (05:00)</option>
-          <option value="900">15 Minutes (15:00)</option>
-          <option value="3600">1 Hour (01:00:00)</option>
-          <option value="43200">12 Hours (12:00:00)</option>
-        </select>
-      </div>
-      <div class="field"><label>Amount (PKR)</label><input id="tradeAmount" type="number" min="100" placeholder="5000"></div>
-      <button type="button" class="primary green-btn" id="tradeConfirm" onclick="executeTrade()">OPEN BUY</button>
-    </div>
+<div class="modal" id="trModal" onclick="if(event.target===this)closeTrade()">
+  <div class="modal-box">
+    <div class="row" style="margin-bottom:10px"><h3 id="trTitle">Buy</h3><button class="btn-dark" onclick="closeTrade()">X</button></div>
+    <div class="field"><label>Coin</label><select id="trCoin"><option>BTC</option><option>ETH</option><option>USDT</option><option>SOL</option></select></div>
+    <div class="field"><label>Timer</label><select id="trDur"><option value="30">30s</option><option value="60" selected>1m</option><option value="300">5m</option><option value="900">15m</option></select></div>
+    <div class="field"><label>Amount (PKR)</label><input id="trAmt" type="number" placeholder="1000"></div>
+    <button class="btn-g" id="trBtn" style="width:100%" onclick="executeTrade()">Start Trade</button>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getDatabase, ref, set, get, update, onValue } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+<script>
+// OPTIONAL: Paste your Firebase Realtime Database URL to sync across different phones/browsers
+const RTDB_URL = ""; // e.g. "https://your-project-default-rtdb.firebaseio.com"
 
-const FIREBASE_CONFIG = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT.firebaseapp.com',
-  databaseURL: 'https://YOUR_PROJECT-default-rtdb.firebaseio.com',
-  projectId: 'YOUR_PROJECT',
-  storageBucket: 'YOUR_PROJECT.appspot.com',
-  messagingSenderId: '000000000000',
-  appId: '1:000000000000:web:000000000000'
+const KEY = "otgs_db_v9";
+const chan = ("BroadcastChannel" in window) ? new BroadcastChannel("otgs_chan_v9") : null;
+const DEF_ACC = {
+  jazzcash:{title:"JazzCash",number:"0309 7894095",name:"OTGS Crypto"},
+  easypaisa:{title:"Easypaisa",number:"0345 1234567",name:"OTGS Crypto"},
+  sadapay:{title:"SadaPay",number:"0309 7894095",name:"OTGS Crypto"},
+  nayapay:{title:"NayaPay",number:"0309 7894095",name:"OTGS Crypto"}
 };
+const BASE_PRICE = {BTC:24500000,ETH:920000,USDT:278,SOL:54000};
+let coin="BTC", side="buy", depM="jazzcash", wdM="jazzcash", me=null;
+let db = loadLocal();
 
-const STORAGE_KEY = 'otgs_pkr_wallet_v8';
-const CHANNEL_NAME = 'otgs_sync_v8';
-const channel = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+const candles = {};
+Object.keys(BASE_PRICE).forEach(k=>{
+  let p=BASE_PRICE[k]; candles[k]=[];
+  for(let i=0;i<26;i++){const o=p,c=Math.max(1,o+(Math.random()-.49)*p*.007),h=Math.max(o,c)+Math.random()*p*.003,l=Math.min(o,c)-Math.random()*p*.003;candles[k].push({o,h,l,c});p=c;}
+});
 
-const DEFAULT_ACCOUNTS = {
-  jazzcash:{title:'JazzCash',number:'0309 7894095',name:'OTGS Crypto'},
-  easypaisa:{title:'Easypaisa',number:'0345 1234567',name:'OTGS Crypto'},
-  sadapay:{title:'SadaPay',number:'0309 7894095',name:'OTGS Crypto'},
-  nayapay:{title:'NayaPay',number:'0309 7894095',name:'OTGS Crypto'}
-};
-const COINS = [['bitcoin','BTC','#f7931a'],['ethereum','ETH','#627eea'],['tether','USDT','#26a17b'],['solana','SOL','#9945ff']];
-
-let dbRef=null, firebaseEnabled=false, currentUser=null, tradeSide='buy', prices={}, usdPkr=278;
-let depMethod='jazzcash', wdMethod='jazzcash', activeChartCoin='bitcoin';
-
-const candles = {
-  bitcoin: seedCandles(24500000),
-  ethereum: seedCandles(920000),
-  tether: seedCandles(278),
-  solana: seedCandles(54000)
-};
-function seedCandles(base){
-  const arr=[]; let cur=base;
-  for(let i=0;i<28;i++){
-    const o=cur;
-    const d=(Math.random()-.48)*base*0.008;
-    const c=Math.max(1,o+d);
-    const h=Math.max(o,c)+Math.random()*base*0.004;
-    const l=Math.min(o,c)-Math.random()*base*0.004;
-    arr.push({o,h,l,c}); cur=c;
-  }
-  return arr;
-}
-
-document.addEventListener('gesturestart', e => e.preventDefault(), { passive:false });
-let lastTap = 0;
-document.addEventListener('touchend', e => {
-  const now = Date.now();
-  if(now - lastTap <= 300) e.preventDefault();
-  lastTap = now;
-}, { passive:false });
-
-function sanitizeAccounts(raw){
-  const out = {};
-  for(const k of Object.keys(DEFAULT_ACCOUNTS)){
-    out[k] = { ...DEFAULT_ACCOUNTS[k], ...(raw?.[k]||{}) };
-  }
-  return out;
-}
-
-function getLocal(){
+function loadLocal(){
   try{
-    const d=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};
-    return {
-      users:Array.isArray(d.users)?d.users:[],
-      session:d.session||null,
-      payAccounts:sanitizeAccounts(d.payAccounts),
-      deposits:(d.deposits||[]).filter(x=>x.method!=='binance'),
-      withdraws:(d.withdraws||[]).filter(x=>x.method!=='binance'),
-      trades:Array.isArray(d.trades)?d.trades:[]
-    };
-  }catch{return {users:[],session:null,payAccounts:sanitizeAccounts(),deposits:[],withdraws:[],trades:[]}}
+    const d=JSON.parse(localStorage.getItem(KEY))||{};
+    const acc={}; Object.keys(DEF_ACC).forEach(k=>acc[k]={...DEF_ACC[k],...(d.payAccounts?.[k]||{})});
+    return {users:d.users||[],deposits:(d.deposits||[]).filter(x=>x.method!=="binance"),withdraws:(d.withdraws||[]).filter(x=>x.method!=="binance"),trades:d.trades||[],payAccounts:acc,session:d.session||null};
+  }catch{return {users:[],deposits:[],withdraws:[],trades:[],payAccounts:{...DEF_ACC},session:null};}
 }
-function saveLocal(d, broadcast=true){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(d));
-  if(broadcast && channel) channel.postMessage({type:'sync'});
+function saveLocal(broadcast=true){
+  localStorage.setItem(KEY,JSON.stringify(db));
+  if(broadcast && chan) chan.postMessage("sync");
 }
-function safeKey(e){return String(e).toLowerCase().replace(/[.#$[\]]/g,'_')}
-const fmt=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
-const fmtPKR=n=>'Rs '+fmt(n);
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2500)}
-
-function applyRemoteSnapshot(){
-  const d = getLocal();
-  refreshPayForms();
-  if(currentUser){
-    const u = d.users.find(x=>x.email===currentUser.email);
-    if(!u){ logout(); return; }
-    currentUser = u;
-    renderDashboard();
-    renderTrades();
-    renderRequests();
-  }
-}
-
-window.addEventListener('storage', e => { if(e.key===STORAGE_KEY) applyRemoteSnapshot(); });
-if(channel) channel.onmessage = () => applyRemoteSnapshot();
-
-async function initFirebase(){
-  if(!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.startsWith('YOUR_')) return;
+async function pushCloud(){
+  saveLocal(true);
+  if(!RTDB_URL) return;
   try{
-    const app=initializeApp(FIREBASE_CONFIG); dbRef=getDatabase(app); firebaseEnabled=true;
-    syncBadge.textContent='FIREBASE'; syncBadge.classList.add('live');
-    const local=getLocal();
-    const s=await get(ref(dbRef,'otgs/payAccounts'));
-    if(!s.exists()) await set(ref(dbRef,'otgs/payAccounts'),local.payAccounts);
-    onValue(ref(dbRef,'otgs/payAccounts'),snap=>{if(!snap.exists())return;const d=getLocal();d.payAccounts=sanitizeAccounts(snap.val());saveLocal(d,false);refreshPayForms();});
-    onValue(ref(dbRef,'otgs/deposits'),snap=>{const d=getLocal();d.deposits=Object.values(snap.val()||{}).filter(x=>x.method!=='binance');saveLocal(d,false);renderRequests();});
-    onValue(ref(dbRef,'otgs/withdraws'),snap=>{const d=getLocal();d.withdraws=Object.values(snap.val()||{}).filter(x=>x.method!=='binance');saveLocal(d,false);renderRequests();});
-    onValue(ref(dbRef,'otgs/trades'),snap=>{const d=getLocal();d.trades=Object.values(snap.val()||{});saveLocal(d,false);settleExpiredTrades();renderTrades();renderDashboard();});
-    onValue(ref(dbRef,'otgs/users'),snap=>{
-      const d=getLocal(); d.users=Object.values(snap.val()||{}); saveLocal(d,false);
-      if(currentUser){const f=d.users.find(u=>u.email===currentUser.email);if(!f){logout();return;}currentUser=f;renderDashboard();}
-    });
-  }catch{firebaseEnabled=false;}
+    await fetch(RTDB_URL+"/otgs_v9.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({users:db.users,deposits:db.deposits,withdraws:db.withdraws,trades:db.trades,payAccounts:db.payAccounts})});
+    setSync(true,"CLOUD OK");
+  }catch{setSync(false,"LOCAL SYNC");}
+}
+async function pullCloud(){
+  if(!RTDB_URL){setSync(true,"LOCAL SYNC");return;}
+  try{
+    const r=await fetch(RTDB_URL+"/otgs_v9.json");
+    if(!r.ok) throw 0;
+    const g=await r.json();
+    if(g){
+      const acc={}; Object.keys(DEF_ACC).forEach(k=>acc[k]={...DEF_ACC[k],...(g.payAccounts?.[k]||{})});
+      db={...db,users:g.users||[],deposits:(g.deposits||[]).filter(x=>x.method!=="binance"),withdraws:(g.withdraws||[]).filter(x=>x.method!=="binance"),trades:g.trades||[],payAccounts:acc};
+      saveLocal(false);
+    }
+    setSync(true,"CLOUD OK");
+  }catch{setSync(false,"LOCAL SYNC");}
+}
+function setSync(ok,txt){const el=document.getElementById("syncPill");el.textContent=txt;el.className="pill "+(ok?"ok":"");}
+const fmt=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:0});
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2200);}
+
+function switchAuth(w){regBox.classList.toggle("hide",w!=="reg");logBox.classList.toggle("hide",w!=="login");}
+async function registerUser(){
+  const name=rName.value.trim(),email=rEmail.value.trim().toLowerCase(),pass=rPass.value;
+  if(!name||!email||pass.length<6) return toast("Fill all fields (pass 6+)");
+  if(db.users.some(u=>u.email===email)) return toast("Email already exists");
+  const u={name,email,pass,balance:0,netPL:0};
+  db.users.push(u); db.session=email; me=u;
+  await pushCloud(); enterApp(); toast("Account created");
+}
+async function loginUser(){
+  const email=lEmail.value.trim().toLowerCase(),pass=lPass.value;
+  const u=db.users.find(x=>x.email===email&&x.pass===pass);
+  if(!u) return toast("Invalid email/password");
+  db.session=email; me=u; saveLocal(false); enterApp(); toast("Logged in");
+}
+function logout(){db.session=null;me=null;saveLocal(false);authSec.classList.remove("hide");navBar.classList.add("hide");["homeView","depView","wdView","trView"].forEach(id=>document.getElementById(id).classList.add("hide"));userPill.textContent="Guest";}
+function enterApp(){authSec.classList.add("hide");navBar.classList.remove("hide");userPill.textContent=me.name;go("homeView");renderAll();}
+function go(id){["homeView","depView","wdView","trView"].forEach(x=>document.getElementById(x).classList.toggle("hide",x!==id));navBar.querySelectorAll("button[data-v]").forEach(b=>b.classList.toggle("active",b.dataset.v===id));renderAll();}
+
+function pickPay(scope,m,el){
+  if(scope==="dep"){depM=m;depGrid.querySelectorAll(".pay").forEach(b=>b.classList.toggle("active",b===el));}
+  else{wdM=m;wdGrid.querySelectorAll(".pay").forEach(b=>b.classList.toggle("active",b===el));}
+  renderPay();
+}
+function renderPay(){const a=db.payAccounts[depM]||DEF_ACC[depM];depNum.value=a.number;depTitle.value=a.name;}
+
+async function sendReq(kind){
+  if(!me) return;
+  const isD=kind==="deposit";
+  const amt=Number((isD?depAmt:wdAmt).value);
+  if(!amt||amt<100) return toast("Min Rs 100");
+  const m=isD?depM:wdM;
+  const item={id:(isD?"d_":"w_")+Date.now(),kind,userEmail:me.email,userName:me.name,method:m,account:isD?(db.payAccounts[m]?.number||""):(wdAcc.value.trim()||"-"),ref:isD?(depRef.value.trim()||"-"):"-",amount:amt,status:"PENDING",date:Date.now()};
+  if(isD){db.deposits.unshift(item);depAmt.value="";depRef.value="";}
+  else{db.withdraws.unshift(item);wdAmt.value="";wdAcc.value="";}
+  await pushCloud(); renderAll(); toast("Request sent");
 }
 
-async function syncUser(u){
-  const d=getLocal(); const i=d.users.findIndex(x=>x.email===u.email);
-  if(i>=0)d.users[i]=u; else d.users.push(u); saveLocal(d,true);
-  if(firebaseEnabled && dbRef) await set(ref(dbRef,'otgs/users/'+safeKey(u.email)),u);
-}
-
-window.toggleAuth=w=>{signupPane.classList.toggle('hide',w!=='signup');loginPane.classList.toggle('hide',w!=='login')};
-window.signup=async()=>{
-  const n=suName.value.trim(),e=suEmail.value.trim().toLowerCase(),p=suPass.value,c=suConfirm.value;
-  if(!n||!e||p.length<8||p!==c||!terms.checked)return toast('Complete all fields.');
-  const d=getLocal(); if(d.users.some(u=>u.email===e))return toast('Email exists.');
-  const u={name:n,email:e,password:p,balance:0,netPL:0};
-  d.session=e; saveLocal(d,true); await syncUser(u); currentUser=u; enter();
-};
-window.login=()=>{
-  const e=liEmail.value.trim().toLowerCase(),p=liPass.value;
-  const u=getLocal().users.find(x=>x.email===e&&x.password===p);
-  if(!u)return toast('Invalid login.');
-  const d=getLocal(); d.session=e; saveLocal(d,true); currentUser=u; enter();
-};
-function enter(){
-  document.body.classList.remove('auth-mode');
-  bottomNav.classList.remove('hide');
-  authView.classList.remove('active');
-  userName.textContent=currentUser.name.split(' ')[0];
-  avatar.textContent=currentUser.name[0].toUpperCase();
-  if(!firebaseEnabled){syncBadge.textContent='LOCAL SYNC';syncBadge.classList.add('live');}
-  showView('homeView'); refreshPayForms(); settleExpiredTrades(); renderDashboard(); renderTrades(); renderRequests(); loadMarkets(); drawChart();
-}
-window.logout=()=>{
-  const d=getLocal(); d.session=null; saveLocal(d,false); currentUser=null;
-  document.body.classList.add('auth-mode'); bottomNav.classList.add('hide');
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); authView.classList.add('active');
-};
-window.showView=id=>{
-  if(!currentUser)return;
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
-  if(id==='depositView'||id==='withdrawView'){refreshPayForms();renderRequests();}
-  if(id==='profitView')renderTrades();
-  if(id==='homeView')drawChart();
-};
-
-window.switchChartCoin=(coin,el)=>{
-  activeChartCoin=coin;
-  chartCoinTabs.querySelectorAll('.ctab').forEach(b=>b.classList.toggle('active',b===el));
-  drawChart();
-};
-
-function drawChart(){
-  const canvas=document.getElementById('candleCanvas');
-  if(!canvas)return;
-  const ctx=canvas.getContext('2d');
-  const W=canvas.width, H=canvas.height;
-  const series=candles[activeChartCoin]||candles.bitcoin;
-  const last=series[series.length-1];
-  const prev=series[series.length-2]||last;
-  const up=last.c>=prev.c;
-
-  chartTitle.textContent = activeChartCoin.toUpperCase() + ' / PKR Live';
-  chartPrice.textContent = fmtPKR(last.c);
-  chartDir.textContent = up ? '▲ UP' : '▼ DOWN';
-  chartDir.className = up ? 'up' : 'down';
-
-  ctx.clearRect(0,0,W,H);
-  ctx.strokeStyle='#1e293b'; ctx.lineWidth=1;
-  for(let r=1;r<5;r++){ const y=(H/5)*r; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-
-  const minP = Math.min(...series.map(k=>k.l));
-  const maxP = Math.max(...series.map(k=>k.h));
-  const span = Math.max(1, maxP - minP);
-  const padY = 18;
-  const mapY = p => H - padY - ((p - minP)/span)*(H - padY*2);
-
-  const stepX = (W - 24) / series.length;
-  const candleW = Math.max(4, stepX * 0.56);
-
-  series.forEach((k,i)=>{
-    const x = 12 + i*stepX + stepX/2;
-    const isUp = k.c >= k.o;
-    const col = isUp ? '#22c55e' : '#ef4444';
-    ctx.strokeStyle = col; ctx.fillStyle = col;
-    ctx.beginPath(); ctx.moveTo(x, mapY(k.h)); ctx.lineTo(x, mapY(k.l)); ctx.stroke();
-    const yO=mapY(k.o), yC=mapY(k.c);
-    ctx.fillRect(x - candleW/2, Math.min(yO,yC), candleW, Math.max(2, Math.abs(yC-yO)));
-  });
-
-  ctx.strokeStyle='#facc15'; ctx.lineWidth=2; ctx.beginPath();
-  series.forEach((k,i)=>{
-    const x = 12 + i*stepX + stepX/2;
-    const y = mapY(k.c);
-    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-  });
-  ctx.stroke();
-
-  const curY = mapY(last.c);
-  ctx.setLineDash([4,4]); ctx.strokeStyle='#38bdf8'; ctx.beginPath(); ctx.moveTo(0,curY); ctx.lineTo(W,curY); ctx.stroke(); ctx.setLineDash([]);
-}
-
-window.openTrade=side=>{
-  tradeSide=side;
-  tradeTitle.textContent = side==='buy' ? 'Buy Trade' : 'Sell Trade';
-  tradeConfirm.textContent = side==='buy' ? 'OPEN BUY' : 'OPEN SELL';
-  tradeConfirm.className = 'primary ' + (side==='buy' ? 'green-btn' : 'red-btn');
-  tradeAmount.value='';
-  tradeModal.classList.add('show');
-};
-window.closeTrade=()=>tradeModal.classList.remove('show');
-
-window.executeTrade=async()=>{
-  if(!currentUser)return;
-  const amt=Number(tradeAmount.value);
-  const sec=Number(tradeDuration.value)||60;
-  if(!amt||amt<100)return toast('Min Rs 100.');
+function openTrade(s){side=s;trTitle.textContent=s.toUpperCase()+" Trade";trBtn.textContent="OPEN "+s.toUpperCase();trBtn.className=s==="buy"?"btn-g":"btn-r";trAmt.value="";trModal.classList.add("show");}
+function closeTrade(){trModal.classList.remove("show");}
+async function executeTrade(){
+  if(!me) return;
+  const amt=Number(trAmt.value), dur=Number(trDur.value)||60, c=trCoin.value;
+  if(!amt||amt<100) return toast("Min Rs 100");
   const now=Date.now();
-  const coin=tradeCoin.value;
-  const series=candles[coin]||candles.bitcoin;
-  const entryPrice = prices[coin]?.pkr || series[series.length-1]?.c || 0;
-  const trade={
-    id:'tr_'+now,
-    userEmail:currentUser.email,
-    userName:currentUser.name,
-    side:tradeSide,
-    coin,
-    amount:amt,
-    entryPrice,
-    durationSec:sec,
-    status:'ACTIVE',
-    startedAt:now,
-    endsAt:now + sec*1000,
-    pnl:0
-  };
-  const d=getLocal(); d.trades.unshift(trade); saveLocal(d,true);
-  if(firebaseEnabled && dbRef) await set(ref(dbRef,'otgs/trades/'+trade.id),trade);
-  closeTrade(); renderDashboard(); renderTrades(); toast(`${tradeSide.toUpperCase()} timer started.`);
-};
+  const entry=candles[c][candles[c].length-1].c;
+  db.trades.unshift({id:"t_"+now,userEmail:me.email,userName:me.name,side,coin:c,amount:amt,entry,status:"ACTIVE",endsAt:now+dur*1000,pnl:0});
+  await pushCloud(); closeTrade(); renderAll(); toast("Timer started");
+}
 
-async function settleExpiredTrades(){
-  const now=Date.now(), d=getLocal();
-  let changed=false;
-  for(const t of d.trades){
-    if(t.status==='ACTIVE' && now>=t.endsAt){
-      const series=candles[t.coin]||candles.bitcoin;
-      const curPrice = prices[t.coin]?.pkr || series[series.length-1]?.c || t.entryPrice || 1;
-      const move = t.entryPrice ? (curPrice - t.entryPrice)/t.entryPrice : ((prices[t.coin]?.change||0)/100);
-      const won = t.side==='buy' ? move >= 0 : move <= 0;
-      t.pnl = Math.round(t.amount * (won ? 0.08 : -0.08));
-      t.status = won ? 'PROFIT' : 'LOSS';
-      t.settledAt = now;
-      const u=d.users.find(x=>x.email===t.userEmail);
-      if(u){
-        u.netPL=(u.netPL||0)+t.pnl;
-        if(currentUser && currentUser.email===u.email) currentUser=u;
-        await syncUser(u);
-      }
-      if(firebaseEnabled && dbRef) await update(ref(dbRef,'otgs/trades/'+t.id),{status:t.status,pnl:t.pnl,settledAt:t.settledAt});
+async function settleTrades(){
+  const now=Date.now(); let changed=false;
+  for(const t of db.trades){
+    if(t.status==="ACTIVE" && now>=t.endsAt){
+      const cur=candles[t.coin][candles[t.coin].length-1].c;
+      const won=t.side==="buy"?cur>=t.entry:cur<=t.entry;
+      t.pnl=Math.round(t.amount*(won?.08:-.08));
+      t.status=won?"PROFIT":"LOSS";
+      const u=db.users.find(x=>x.email===t.userEmail);
+      if(u){u.netPL=(u.netPL||0)+t.pnl; if(me&&me.email===u.email) me=u;}
       changed=true;
     }
   }
-  if(changed){saveLocal(d,true);renderDashboard();renderTrades();}
+  if(changed){await pushCloud(); renderAll();}
 }
 
-function fmtCountdown(ms){
-  if(ms<=0)return '00:00';
-  const s=Math.floor(ms/1000);
-  const h=Math.floor(s/3600);
-  const m=String(Math.floor((s%3600)/60)).padStart(2,'0');
-  const sec=String(s%60).padStart(2,'0');
-  return h>0 ? `${String(h).padStart(2,'0')}:${m}:${sec}` : `${m}:${sec}`;
+function renderAll(){
+  if(!me) return;
+  const fresh=db.users.find(x=>x.email===me.email);
+  if(!fresh){logout();return;}
+  me=fresh;
+  const active=db.trades.filter(t=>t.userEmail===me.email&&t.status==="ACTIVE");
+  balVal.textContent=fmt(me.balance||0);
+  openAmt.textContent="Rs "+fmt(active.reduce((a,b)=>a+Number(b.amount||0),0));
+  pnlVal.textContent=(me.netPL>=0?"+":"")+"Rs "+fmt(me.netPL||0);
+  actCnt.textContent=active.length;
+  renderPay();
+
+  const deps=db.deposits.filter(x=>x.userEmail===me.email);
+  myDeps.innerHTML=deps.length?deps.map(x=>`<div class="item"><div class="row"><b>${x.method.toUpperCase()} • Rs ${fmt(x.amount)}</b><span class="badge ${x.status}">${x.status}</span></div></div>`).join(""):"None";
+  const wds=db.withdraws.filter(x=>x.userEmail===me.email);
+  myWds.innerHTML=wds.length?wds.map(x=>`<div class="item"><div class="row"><b>${x.method.toUpperCase()} • Rs ${fmt(x.amount)}</b><span class="badge ${x.status}">${x.status}</span></div></div>`).join(""):"None";
+  const trs=db.trades.filter(t=>t.userEmail===me.email);
+  myTrades.innerHTML=trs.length?trs.map(t=>{
+    const rem=Math.max(0,Math.ceil((t.endsAt-Date.now())/1000));
+    return `<div class="item"><div class="row"><b>${t.side.toUpperCase()} ${t.coin} • Rs ${fmt(t.amount)}</b><span class="badge ${t.status}">${t.status}</span></div><div class="muted">${t.status==="ACTIVE"?"Timer: "+rem+"s":"P/L: "+(t.pnl>=0?"+":"")+"Rs "+fmt(t.pnl)}</div></div>`;
+  }).join(""):"None";
 }
 
-function renderDashboard(){
-  if(!currentUser)return;
-  const active=getLocal().trades.filter(t=>t.userEmail===currentUser.email && t.status==='ACTIVE');
-  const sum=active.reduce((a,b)=>a+Number(b.amount||0),0);
-  balance.textContent=fmt(currentUser.balance||0);
-  lockedAmt.textContent=fmtPKR(sum);
-  totalPL.textContent=(currentUser.netPL>=0?'+':'')+fmtPKR(currentUser.netPL||0);
-  activeCount.textContent=active.length;
-  profitLocked.textContent=fmtPKR(sum);
-  profitPL.textContent=(currentUser.netPL>=0?'+':'')+fmtPKR(currentUser.netPL||0);
+function setCoin(c,el){coin=c;cTabs.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===el));drawChart();}
+function drawChart(){
+  const ctx=chart.getContext("2d"), W=chart.width, H=chart.height, arr=candles[coin];
+  const last=arr[arr.length-1], prev=arr[arr.length-2]||last, up=last.c>=prev.c;
+  cTitle.textContent=coin+" / PKR"; cPrice.textContent="Rs "+fmt(last.c); cDir.textContent=up?"▲ UP":"▼ DOWN"; cDir.style.color=up?"var(--green)":"var(--red)";
+  ctx.clearRect(0,0,W,H);
+  const min=Math.min(...arr.map(k=>k.l)), max=Math.max(...arr.map(k=>k.h)), span=Math.max(1,max-min);
+  const y=p=>H-16-((p-min)/span)*(H-32), step=(W-20)/arr.length;
+  arr.forEach((k,i)=>{
+    const x=10+i*step+step/2, col=k.c>=k.o?"#22c55e":"#ef4444";
+    ctx.strokeStyle=ctx.fillStyle=col;
+    ctx.beginPath(); ctx.moveTo(x,y(k.h)); ctx.lineTo(x,y(k.l)); ctx.stroke();
+    ctx.fillRect(x-step*.28,Math.min(y(k.o),y(k.c)),step*.56,Math.max(2,Math.abs(y(k.c)-y(k.o))));
+  });
+  ctx.strokeStyle="#f59e0b"; ctx.lineWidth=2; ctx.beginPath();
+  arr.forEach((k,i)=>{const x=10+i*step+step/2; i?ctx.lineTo(x,y(k.c)):ctx.moveTo(x,y(k.c));});
+  ctx.stroke();
 }
 
-function renderTrades(){
-  if(!currentUser)return;
-  const mine=getLocal().trades.filter(t=>t.userEmail===currentUser.email);
-  tradesList.innerHTML = mine.length ? mine.map(t=>`
-    <div class="item-row">
-      <div class="rowbetween"><b>${t.side.toUpperCase()} ${t.coin.toUpperCase()} • ${fmtPKR(t.amount)}</b><span class="badge b-${t.status}">${t.status}</span></div>
-      ${t.status==='ACTIVE'
-        ? `<div class="countdown"><span>Timer</span><span class="timer-val" data-ends="${t.endsAt}">${fmtCountdown(t.endsAt-Date.now())}</span></div>`
-        : `<div style="margin-top:6px;font-size:12px" class="${t.pnl>=0?'up':'down'}">${t.pnl>=0?'+':''}${fmtPKR(t.pnl)}</div>`}
-    </div>`).join('') : '<div style="color:var(--muted);font-size:13px">No trades yet.</div>';
-}
-
-window.selectPay=(scope,el,method)=>{
-  if(scope==='dep'){depMethod=method;depPayGrid.querySelectorAll('.pay-card').forEach(c=>c.classList.toggle('active',c===el));}
-  else{wdMethod=method;wdPayGrid.querySelectorAll('.pay-card').forEach(c=>c.classList.toggle('active',c===el));}
-  refreshPayForms();
-};
-function refreshPayForms(){
-  const accD=getLocal().payAccounts[depMethod]||DEFAULT_ACCOUNTS[depMethod];
-  depTitle.textContent=accD.title; depNumber.value=accD.number; depTitleName.value=accD.name;
-  const accW=getLocal().payAccounts[wdMethod]||DEFAULT_ACCOUNTS[wdMethod];
-  wdTitle.textContent=accW.title;
-}
-function statusStepsHtml(status){
-  const s=String(status||'PENDING').toUpperCase();
-  if(s==='REJECTED')return `<div class="steps"><div class="step done">PENDING</div><div class="step rej">REJECTED</div><div class="step">CLOSED</div></div>`;
-  const isApp=s==='APPROVED'||s==='SUCCESS', isSuc=s==='SUCCESS';
-  return `<div class="steps"><div class="step done">PENDING</div><div class="step ${isSuc?'done':(isApp?'current':'')}">APPROVED</div><div class="step ${isSuc?'done':''}">SUCCESS</div></div>`;
-}
-window.submitRequest=async(kind)=>{
-  if(!currentUser)return;
-  const isDep=kind==='deposit';
-  const amt=Number((isDep?depAmount:wdAmount).value);
-  if(!amt||amt<100)return toast('Min Rs 100.');
-  const method=isDep?depMethod:wdMethod;
-  const reqObj={id:(isDep?'dep_':'wd_')+Date.now(),kind,userEmail:currentUser.email,userName:currentUser.name,method,account:isDep?(getLocal().payAccounts[method]?.number||''):(wdAccount.value.trim()||'-'),amount:amt,ref:isDep?(depRef.value.trim()||'-'):'-',status:'PENDING',date:new Date().toISOString()};
-  const d=getLocal();
-  if(isDep){d.deposits.unshift(reqObj);depAmount.value='';depRef.value='';}
-  else{d.withdraws.unshift(reqObj);wdAmount.value='';wdAccount.value='';}
-  saveLocal(d,true);
-  if(firebaseEnabled && dbRef) await set(ref(dbRef,`otgs/${isDep?'deposits':'withdraws'}/${reqObj.id}`),reqObj);
-  renderRequests(); toast('Submitted.');
-};
-function renderRequests(){
-  if(!currentUser)return;
-  const d=getLocal();
-  const deps=d.deposits.filter(x=>x.userEmail===currentUser.email && x.method!=='binance');
-  myDeposits.innerHTML=deps.length?deps.map(x=>`<div class="item-row"><div class="rowbetween"><b>${x.method.toUpperCase()} • ${fmtPKR(x.amount)}</b><span class="badge b-${x.status}">${x.status}</span></div>${statusStepsHtml(x.status)}</div>`).join(''):'<div style="color:var(--muted);font-size:13px">No deposits yet.</div>';
-  const wds=d.withdraws.filter(x=>x.userEmail===currentUser.email && x.method!=='binance');
-  myWithdraws.innerHTML=wds.length?wds.map(x=>`<div class="item-row"><div class="rowbetween"><b>${x.method.toUpperCase()} • ${fmtPKR(x.amount)}</b><span class="badge b-${x.status}">${x.status}</span></div>${statusStepsHtml(x.status)}</div>`).join(''):'<div style="color:var(--muted);font-size:13px">No withdraws yet.</div>';
-}
-
-window.loadMarkets=async()=>{
-  try{
-    const ids=COINS.map(c=>c[0]).join(',');
-    const [mRes,fxRes]=await Promise.all([fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${ids}&price_change_percentage=24h`),fetch('https://open.er-api.com/v6/latest/USD').catch(()=>null)]);
-    if(fxRes?.ok){const fx=await fxRes.json();if(fx?.rates?.PKR)usdPkr=fx.rates.PKR;}
-    const arr=await mRes.json();
-    arr.forEach(x=>{
-      const pkr=x.current_price*usdPkr;
-      prices[x.id]={pkr,change:x.price_change_percentage_24h};
-      const s=candles[x.id];
-      if(s){
-        const last=s[s.length-1];
-        last.c=pkr; last.h=Math.max(last.h,pkr); last.l=Math.min(last.l,pkr);
-      }
-    });
-    cryptoList.innerHTML=COINS.map(([id,sym,col])=>{const p=prices[id];if(!p)return'';const up=(p.change||0)>=0;return `<div class="crypto-row"><div class="coin-icon" style="background:${col}">${sym}</div><div><b>${sym}</b></div><svg class="spark ${up?'up':'down'}" viewBox="0 0 72 28"><polyline points="0,20 18,14 36,18 54,8 72,11"/></svg><div style="text-align:right"><b>${fmtPKR(p.pkr)}</b><div class="${up?'up':'down'}" style="font-size:11px">${up?'+':''}${(p.change||0).toFixed(2)}%</div></div></div>`;}).join('');
-    const tHtml=COINS.map(([id,sym])=>{const p=prices[id];if(!p)return'';const up=(p.change||0)>=0;return `<div class="tick-item"><b>${sym}</b> ${fmtPKR(p.pkr)} <span class="${up?'up':'down'}">${up?'▲':'▼'}${Math.abs(p.change||0).toFixed(2)}%</span></div>`;}).join('');
-    marketTicker.innerHTML=tHtml+tHtml;
-    drawChart();
-  }catch{}
-};
-
-let tickCount=0;
+let tick=0;
 setInterval(()=>{
-  tickCount++;
-  for(const [id] of COINS){
-    const s=candles[id]; if(!s)continue;
-    const last=s[s.length-1];
-    const delta=(Math.random()-.49)*last.c*0.0022;
-    const nextC=Math.max(1,last.c+delta);
-    last.c=nextC; last.h=Math.max(last.h,nextC); last.l=Math.min(last.l,nextC);
-    if(prices[id]) prices[id].pkr=nextC;
-    if(tickCount % 6 === 0){
-      s.push({o:nextC,h:nextC,l:nextC,c:nextC});
-      if(s.length>28) s.shift();
-    }
-  }
-  drawChart();
-  document.querySelectorAll('.timer-val').forEach(el=>{el.textContent=fmtCountdown(Number(el.dataset.ends)-Date.now());});
-  settleExpiredTrades();
+  tick++;
+  Object.keys(candles).forEach(k=>{
+    const arr=candles[k], last=arr[arr.length-1];
+    const next=Math.max(1,last.c+(Math.random()-.49)*last.c*.0025);
+    last.c=next; last.h=Math.max(last.h,next); last.l=Math.min(last.l,next);
+    if(tick%6===0){arr.push({o:next,h:next,l:next,c:next}); if(arr.length>26)arr.shift();}
+  });
+  drawChart(); settleTrades();
+  if(me && !trView.classList.contains("hide")) renderAll();
 },1000);
 
-window.addEventListener('load',async()=>{
-  await initFirebase();
-  const d=getLocal();
-  if(d.session){const u=d.users.find(x=>x.email===d.session);if(u){currentUser=u;enter();}}
-  setTimeout(()=>{splashScreen.classList.add('hide-splash');setTimeout(()=>splashScreen.remove(),450);},900);
-});
+window.addEventListener("storage",e=>{if(e.key===KEY){db=loadLocal();renderAll();}});
+if(chan) chan.onmessage=()=>{db=loadLocal();renderAll();};
+setInterval(async()=>{if(RTDB_URL){await pullCloud();renderAll();}},4000);
+
+(async function init(){
+  await pullCloud();
+  if(db.session){const u=db.users.find(x=>x.email===db.session);if(u){me=u;enterApp();return;}}
+  drawChart();
+})();
 </script>
 </body>
 </html>
